@@ -18,7 +18,12 @@ Primary target device: Samsung Galaxy A22 4G running Android 13.
 
 *Note: The functional implementation of the application is currently pending. The repository is currently in **Phase 0 — Baseline & Scaffolding**.*
 
-## Build Instructions
+## Build and Validation Instructions
+To clean the project:
+```bash
+./gradlew clean
+```
+
 To build the scaffolding project locally, execute:
 ```bash
 ./gradlew assembleDebug
@@ -27,4 +32,9 @@ To build the scaffolding project locally, execute:
 To run the unit tests:
 ```bash
 ./gradlew testDebugUnitTest
+```
+
+To run the Android Lint code quality check:
+```bash
+./gradlew lintDebug
 ```
