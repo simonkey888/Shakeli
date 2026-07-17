@@ -4,29 +4,27 @@ Shakeli is a small native Android application that toggles the phone flashlight 
 
 Primary target device: Samsung Galaxy A22 4G running Android 13.
 
-## Product goals
+## Technical Details
+- **minSdk:** 26
+- **compileSdk:** 36
+- **targetSdk:** 36
+- **Language:** Kotlin
+- **Build System:** Gradle Kotlin DSL
+- **UI:** Jetpack Compose & Material 3
 
-- Shake once to turn the torch on; shake again to turn it off.
-- Optional operation while the screen is off.
-- Persistent foreground-service notification while shake monitoring is enabled.
-- Adjustable shake sensitivity and cooldown.
-- Haptic confirmation and clear error feedback.
-- No ads, account, analytics, network access, or unnecessary permissions.
-- Reliable behavior when another app is using the camera.
+## Project Documentation
+- Detailed architectural parameters, requirements, and roadmap: [PROJECT_SPEC.md](PROJECT_SPEC.md)
+- Engineering standards and guidelines for agents: [AGENTS.md](AGENTS.md)
 
-## Technical direction
+*Note: The functional implementation of the application is currently pending. The repository is currently in **Phase 0 — Baseline & Scaffolding**.*
 
-- Native Android application written in Kotlin.
-- Single app module using Jetpack Compose and Material 3.
-- `minSdk 26`; `compileSdk` and `targetSdk 36`.
-- `CameraManager`/Camera2 torch APIs.
-- Accelerometer-based shake detector implemented as a testable pure Kotlin component.
-- Foreground service for active monitoring, started explicitly from a visible activity.
-- Optional partial wake lock only for screen-off monitoring, with a clear battery warning.
-- Local preferences only; no network permission.
+## Build Instructions
+To build the scaffolding project locally, execute:
+```bash
+./gradlew assembleDebug
+```
 
-## Status
-
-Project specification initialized. Application implementation pending.
-
-See `PROJECT_SPEC.md` and `AGENTS.md` before making code changes.
+To run the unit tests:
+```bash
+./gradlew testDebugUnitTest
+```
